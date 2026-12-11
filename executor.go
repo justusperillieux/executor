@@ -36,3 +36,12 @@ type Process interface {
 	// is unavailable.
 	Export(context.Context) (handoff.Artifact, error)
 }
+
+// ProcessWithDone is an optional Process capability that notifies callers of
+// completion. Done is safe to call concurrently with the other methods.
+type ProcessWithDone interface {
+	Process
+	// Done returns a stable channel closed once the final Wait result is
+	// available. It closes for successful and failed exits.
+	Done() <-chan struct{}
+}

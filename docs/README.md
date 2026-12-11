@@ -32,3 +32,4 @@ Requirement area code: `EXEC` (`FR-EXEC-NN`, `NFR-EXEC-NN`).
 | [0012](adr/0012-supported-go-versions.md) | Supported Go versions | Accepted |
 | [0013](adr/0013-testing-strategy.md) | Testing strategy | Accepted |
 | [0014](adr/0014-bounded-inherited-pipe-waiting.md) | Bounded waiting for inherited I/O pipes | Accepted |
+| [0015](adr/0015-process-completion.md) | Process completion notification | Accepted |
