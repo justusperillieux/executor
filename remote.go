@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/justusschock/lifecycle/handoff"
+	"github.com/justusperillieux/lifecycle/handoff"
 )
 
 // Starter is the command-starting port used by Remote. Implementations own

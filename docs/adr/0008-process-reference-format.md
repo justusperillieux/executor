@@ -19,7 +19,7 @@ and the exporting component still owns the process.
 `Process.Export` on a live local process returns a `handoff.Artifact`
 (lifecycle) with:
 
-- media type `application/vnd.justusschock.process-reference+json`,
+- media type `application/vnd.justusperillieux.process-reference+json`,
   version `1`, metadata `kind=local-process-reference`;
 - JSON data with exactly `pid`, `path` and `started_at` (RFC 3339 with
   nanoseconds, UTC).

@@ -7,8 +7,8 @@ import (
 	"os/exec"
 	"time"
 
-	concurrency "github.com/justusschock/concurrency"
-	executor "github.com/justusschock/executor"
+	concurrency "github.com/justusperillieux/concurrency"
+	executor "github.com/justusperillieux/executor"
 )
 
 var _ executor.Process = (*process)(nil)

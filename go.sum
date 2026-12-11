@@ -1,4 +1,4 @@
-github.com/justusschock/concurrency v0.1.0 h1:Nqa0eoTri1k1k+pNSp2B68Ynu8IahORxdhPj+tpSMBA=
-github.com/justusschock/concurrency v0.1.0/go.mod h1:WXFFKeSehthmemNPkSDwfnWrp0qC0SJgXrYoGCtdQVc=
-github.com/justusschock/lifecycle v0.1.0 h1:1CBVBjKqPgTpWBOzElFEONGONMAk6noYC4pus2qW8WQ=
-github.com/justusschock/lifecycle v0.1.0/go.mod h1:KhYsArgpLu7ej03s/0+EcCoEdHceKAldbv47Tr4o2dU=
+github.com/justusperillieux/concurrency v0.2.0 h1:0fZSEVwnP7XID4oNnDcHiqoqKdezDo4ApmXcpxwdIWQ=
+github.com/justusperillieux/concurrency v0.2.0/go.mod h1:9UGi/nRDjJzMplzyngmwSyUT+EcyyAigd4sonpGB3RY=
+github.com/justusperillieux/lifecycle v0.2.0 h1:jQEz0gdrmMsFG4KS6iL6HcdA0VnM6By8pxGGIotuR0Y=
+github.com/justusperillieux/lifecycle v0.2.0/go.mod h1:F8HwnsATRW/ZXxL+TELzoBgX/cVXZC1KhbtKgGB8ZEU=

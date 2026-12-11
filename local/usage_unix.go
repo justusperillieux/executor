@@ -6,7 +6,7 @@ import (
 	"os"
 	"syscall"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 func platformUsage(state *os.ProcessState) executor.Usage {

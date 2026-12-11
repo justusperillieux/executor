@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 // escalation stops a process when its start context ends: it requests

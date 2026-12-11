@@ -10,7 +10,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 // FR-EXEC-10

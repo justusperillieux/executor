@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 const grandchildScript = `sleep 100 & echo $!; wait`

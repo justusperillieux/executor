@@ -43,7 +43,7 @@ process manager.
 ## Installation
 
 ```bash
-go get github.com/justusschock/executor@latest
+go get github.com/justusperillieux/executor@latest
 ```
 
 Requires Go 1.25 or newer. Import the contracts and the local
@@ -51,8 +51,8 @@ implementation as:
 
 ```go
 import (
-	executor "github.com/justusschock/executor"
-	"github.com/justusschock/executor/local"
+	executor "github.com/justusperillieux/executor"
+	"github.com/justusperillieux/executor/local"
 )
 ```
 
@@ -71,8 +71,8 @@ import (
 	"log"
 	"strings"
 
-	executor "github.com/justusschock/executor"
-	"github.com/justusschock/executor/local"
+	executor "github.com/justusperillieux/executor"
+	"github.com/justusperillieux/executor/local"
 )
 
 func main() {
@@ -188,7 +188,7 @@ input order. On the first failure it stops admitting commands, cancels the
 running ones through their contexts, waits for them and returns no results;
 failures are labelled with their command index and joined. A non-positive
 limit returns `concurrency.ErrInvalidLimit` from
-[concurrency](https://github.com/justusschock/concurrency).
+[concurrency](https://github.com/justusperillieux/concurrency).
 
 ### Label streamed output
 
@@ -237,8 +237,8 @@ remote, err := executor.NewRemote(myStarter)
 authentication and custody are the adapter's responsibility.
 
 `Process.Export` returns a `handoff.Artifact` from
-[lifecycle](https://github.com/justusschock/lifecycle) with media type
-`application/vnd.justusschock.process-reference+json`, version `1`, and only
+[lifecycle](https://github.com/justusperillieux/lifecycle) with media type
+`application/vnd.justusperillieux.process-reference+json`, version `1`, and only
 the JSON fields `pid`, `path` and `started_at`. Arguments, environment and
 streams are never included. Export does not transfer custody, and a
 reference can become stale. `Remote.Adopt` returns `ErrUnsupportedAdoption`.
@@ -247,8 +247,8 @@ reference can become stale. `Remote.Adopt` returns `ErrUnsupportedAdoption`.
 
 | Package | Import path | Purpose |
 |---|---|---|
-| `executor` | `github.com/justusschock/executor` | Contracts (`Command`, `Executor`, `Process`, `Result`, `ExitError`), shells, `RunAll`, `NewPrefixWriter`, `Remote` |
-| `local` | `github.com/justusschock/executor/local` | `Executor` implementation for the local machine using `os/exec` |
+| `executor` | `github.com/justusperillieux/executor` | Contracts (`Command`, `Executor`, `Process`, `Result`, `ExitError`), shells, `RunAll`, `NewPrefixWriter`, `Remote` |
+| `local` | `github.com/justusperillieux/executor/local` | `Executor` implementation for the local machine using `os/exec` |
 
 Anything under `internal/` (none today) is not part of the API.
 
@@ -288,7 +288,7 @@ Anything under `internal/` (none today) is not part of the API.
 
 ## Documentation
 
-- API reference: [pkg.go.dev/github.com/justusschock/executor](https://pkg.go.dev/github.com/justusschock/executor)
+- API reference: [pkg.go.dev/github.com/justusperillieux/executor](https://pkg.go.dev/github.com/justusperillieux/executor)
 - Requirements and design decisions: [docs/README.md](docs/README.md)
   (PRD and ADRs)
 

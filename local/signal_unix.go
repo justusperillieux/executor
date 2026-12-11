@@ -7,7 +7,7 @@ import (
 	"os"
 	"syscall"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 func signalByName(process *os.Process, name string) error {

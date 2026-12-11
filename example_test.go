@@ -8,8 +8,8 @@ import (
 	"log"
 	"strings"
 
-	executor "github.com/justusschock/executor"
-	"github.com/justusschock/executor/local"
+	executor "github.com/justusperillieux/executor"
+	"github.com/justusperillieux/executor/local"
 )
 
 // Run a shell command on the local machine and inspect its result.
