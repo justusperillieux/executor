@@ -94,6 +94,7 @@ adapters.
 | FR-EXEC-16 | `Process.Export` of a live local process returns a valid `handoff.Artifact` with media type `application/vnd.justusperillieux.process-reference+json`, version 1, metadata `kind=local-process-reference`, and JSON data with exactly `pid`, `path` and `started_at` (RFC 3339, UTC). It omits arguments, environment and streams, does not stop the process or transfer custody, and returns the context cause, `ErrNotStarted` or `ErrProcessExited` as applicable. | MUST |
 | FR-EXEC-17 | `Remote.Adopt` returns `ErrUnsupportedAdoption`; adopting exported references is out of scope for the core module. | MUST |
 | FR-EXEC-18 | A positive `WaitDelay` is forwarded to `os/exec` and bounds waiting for a canceled child and for inherited standard I/O pipes after the child exits or the start context ends. When only the pipe wait expires, `Wait` returns the retained `Result` (exit code and captured output) with an `*ExitError` for which `errors.Is(err, exec.ErrWaitDelay)` holds; repeated waits return the same outcome. Zero keeps the unbounded wait. It does not bound caller-supplied stream callbacks or establish that descendants stopped. | MUST |
+| FR-EXEC-19 | Local process handles implement the optional `ProcessWithDone` interface. `Done` always returns the same channel, which closes once the final result is available irrespective of exit status. Observing completion does not affect process lifetime. | MUST |
 
 ## 5. Non-functional requirements
 
@@ -131,6 +132,7 @@ type Process interface {
 	Kill(context.Context) error
 	Export(context.Context) (handoff.Artifact, error)
 }
+type ProcessWithDone interface { Process; Done() <-chan struct{} }
 type Result struct { ExitCode int; StartedAt, FinishedAt time.Time; Stdout, Stderr []byte
 	StdoutTruncated, StderrTruncated bool; Usage Usage }
 type ExitError struct { Result Result; Cause error }
@@ -171,6 +173,7 @@ func New() *Executor // implements executor.Executor
 | Process reference export | FR-EXEC-16, NFR-EXEC-05 | `TestExportLiveProcessReference`, `TestExportRejectsCanceledContext`, `TestExportRejectsUnavailableProcess`, `TestExportRejectsExitedProcess` |
 | Adoption unsupported | FR-EXEC-17 | `TestRemoteAdoptionIsUnsupported` |
 | Bounded inherited-pipe waiting | FR-EXEC-18 | `TestWaitDelayReturnsInheritedPipeTimeoutWithRetainedResult`, `TestCommandValidateRejectsInvalidFields` |
+| Process completion signal is stable and gives access to the completed result | FR-EXEC-19 | `TestLocalProcessDoneSignalsCompletion` |
 | Go floor and module hygiene | NFR-EXEC-04 | `TestRepositoryCompatibilityPolicy` |
 
 ## 8. Source references
