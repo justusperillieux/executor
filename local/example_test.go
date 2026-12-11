@@ -70,3 +70,27 @@ func exampleCommand(mode string) (executor.Command, error) {
 		},
 	}, nil
 }
+
+func ExampleExecutor_Start_completion() {
+	command, err := exampleCommand("success")
+	if err != nil {
+		fmt.Println("error")
+		return
+	}
+	ctx := context.Background()
+	process, err := New().Start(ctx, command)
+	if err != nil {
+		fmt.Println("error")
+		return
+	}
+	if withDone, ok := process.(executor.ProcessWithDone); ok {
+		<-withDone.Done()
+	}
+	result, err := process.Wait(ctx)
+	if err != nil {
+		fmt.Println("error")
+		return
+	}
+	fmt.Println(result.ExitCode)
+	// Output: 0
+}

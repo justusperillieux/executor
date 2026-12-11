@@ -143,6 +143,10 @@ result, err := process.Wait(waitContext)
   Unix-like systems, `KILL` on Windows. `Kill` stops the process
   unconditionally.
 
+Local process handles also implement `executor.ProcessWithDone`. Use a
+type assertion when handling arbitrary executors and select on `Done()` to
+observe completion. Once it closes, `Wait` can return the final result.
+
 ### Shell scripts and process groups
 
 `Shell` runs a script through `/bin/sh -c` on Unix-like systems

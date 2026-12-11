@@ -746,3 +746,41 @@ func (writer *overlapWriter) Write(value []byte) (int, error) {
 	writer.active.Add(-1)
 	return written, err
 }
+
+// FR-EXEC-19
+func TestLocalProcessDoneSignalsCompletion(t *testing.T) {
+	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
+	defer cancel()
+	process, err := New().Start(ctx, helperCommand(t, "block", nil, nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+	withDone, ok := process.(executor.ProcessWithDone)
+	if !ok {
+		t.Fatal("local process has no completion capability")
+	}
+	done := withDone.Done()
+	if done == nil || done != withDone.Done() {
+		t.Fatal("Done did not return a stable channel")
+	}
+	select {
+	case <-done:
+		t.Fatal("Done closed before the child was stopped")
+	default:
+	}
+	if err := process.Kill(ctx); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-done:
+	case <-ctx.Done():
+		t.Fatal("Done did not close after the child was stopped")
+	}
+	waitCtx, cancelWait := context.WithCancel(context.Background())
+	cancelWait()
+	_, err = process.Wait(waitCtx)
+	var exit *executor.ExitError
+	if !errors.As(err, &exit) || errors.Is(err, context.Canceled) {
+		t.Fatalf("Wait after Done returned %v, want the final exit error", err)
+	}
+}

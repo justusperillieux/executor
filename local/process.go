@@ -11,7 +11,7 @@ import (
 	executor "github.com/justusperillieux/executor"
 )
 
-var _ executor.Process = (*process)(nil)
+var _ executor.ProcessWithDone = (*process)(nil)
 
 type process struct {
 	command   executor.Command
@@ -103,6 +103,10 @@ func (processInstance *process) result(finishedAt time.Time) executor.Result {
 		StderrTruncated: stderrTruncated,
 		Usage:           usageFromState(processInstance.cmd.ProcessState),
 	}
+}
+
+func (processInstance *process) Done() <-chan struct{} {
+	return processInstance.wait.Done()
 }
 
 func (processInstance *process) Wait(ctx context.Context) (executor.Result, error) {
