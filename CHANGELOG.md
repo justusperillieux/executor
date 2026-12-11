@@ -8,6 +8,12 @@ While the major version is `0`, a minor release may break the API.
 
 ## [Unreleased]
 
+### Added
+
+- `Command.WaitDelay` bounds waiting for a canceled child and for inherited
+  I/O pipes after the child exits; an expired pipe wait returns the retained
+  `Result` with an `*ExitError` matching `exec.ErrWaitDelay` (ADR-0014).
+
 ## [0.2.0] - 2026-12-11
 
 ### Changed

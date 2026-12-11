@@ -36,6 +36,7 @@ func (executorInstance *Executor) Start(ctx context.Context, command executor.Co
 
 	cmd := exec.CommandContext(ctx, ownedCommand.Path, ownedCommand.Args...)
 	cmd.Dir = ownedCommand.Dir
+	cmd.WaitDelay = ownedCommand.WaitDelay
 	var inheritedEnvironment []string
 	if !ownedCommand.ClearEnv {
 		inheritedEnvironment = os.Environ()

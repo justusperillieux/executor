@@ -42,6 +42,11 @@ type Command struct {
 	// compatibility behavior. Platforms without a terminate signal kill
 	// immediately regardless of the grace period.
 	KillGrace time.Duration
+	// WaitDelay bounds os/exec's wait for a canceled process to exit and for
+	// inherited I/O pipes to close after exit or cancellation. Zero preserves
+	// the unbounded compatibility behavior. It does not bound a caller's
+	// blocked stream implementation or promise that descendants have stopped.
+	WaitDelay time.Duration
 }
 
 // Validate checks portable command and dependency invariants.
@@ -82,6 +87,9 @@ func (c Command) Validate() error {
 	}
 	if c.KillGrace < 0 {
 		return fmt.Errorf("%w: negative kill grace period", ErrInvalidCommand)
+	}
+	if c.WaitDelay < 0 {
+		return fmt.Errorf("%w: negative I/O wait delay", ErrInvalidCommand)
 	}
 	if interfaceIsNil(c.Stdin) {
 		return fmt.Errorf("%w: stdin", ErrNilDependency)

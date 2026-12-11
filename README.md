@@ -27,6 +27,8 @@ process manager.
 - **Process groups and graceful stop**: `ProcessGroup` makes signals and
   cancellation reach grandchildren; `KillGrace` sends `TERM` first and `KILL`
   after a grace period.
+- **Bounded pipe waits**: `WaitDelay` stops `Wait` from blocking forever when
+  a descendant keeps inherited output pipes open.
 - **Shell commands**: `Shell` and `ShellWith` run scripts through the
   platform shell or an interpreter of your choice, in their own process group.
 - **Bounded capture**: `MaxStdoutBytes`/`MaxStderrBytes` cap retained output
@@ -172,6 +174,12 @@ it. Shell commands set `ProcessGroup: true` and
   positive value sends `TERM` and then `KILL` if the process has not been
   reaped when the grace period ends. Windows has no `TERM` and kills
   immediately.
+- `WaitDelay` bounds how long `Wait` waits for a canceled child and for
+  inherited stdout/stderr pipes after the child exits, for example when the
+  command started a daemon that keeps them open. Zero waits without limit.
+  When only the pipe wait expires, `Wait` returns the child's `Result` with an
+  `*ExitError` matching `exec.ErrWaitDelay`; output may be incomplete. It does
+  not stop descendants or bound your own stream callbacks.
 
 ### Run commands concurrently
 
