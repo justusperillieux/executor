@@ -10,7 +10,7 @@ import (
 	"testing"
 	"testing/synctest"
 
-	"github.com/justusschock/concurrency"
+	"github.com/justusperillieux/concurrency"
 )
 
 type runAllExecutor struct {

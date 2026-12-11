@@ -13,11 +13,11 @@
 Recorded retrospectively. executor depends on the standard library and
 two sibling modules:
 
-- `github.com/justusschock/concurrency`: `ParallelMap` implements
+- `github.com/justusperillieux/concurrency`: `ParallelMap` implements
   `RunAll`'s bounded, ordered, fail-fast admission, and `Future` holds each
   local process's single reap result so that `Wait` can be called any number
   of times with independent contexts.
-- `github.com/justusschock/lifecycle/handoff`: `handoff.Artifact` is the
+- `github.com/justusperillieux/lifecycle/handoff`: `handoff.Artifact` is the
   envelope for exported process references, and `handoff.Adopter` is the
   interface `Remote.Adopt` satisfies.
 
@@ -69,5 +69,5 @@ only. A new dependency, including another sibling module, needs an ADR.
 
 ## Links
 
-- [concurrency](https://github.com/justusschock/concurrency)
-- [lifecycle](https://github.com/justusschock/lifecycle)
+- [concurrency](https://github.com/justusperillieux/concurrency)
+- [lifecycle](https://github.com/justusperillieux/lifecycle)

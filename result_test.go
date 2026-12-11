@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/justusschock/lifecycle/handoff"
+	"github.com/justusperillieux/lifecycle/handoff"
 )
 
 // FR-EXEC-06

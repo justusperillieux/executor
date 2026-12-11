@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 var _ executor.Executor = (*Executor)(nil)

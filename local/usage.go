@@ -3,7 +3,7 @@ package local
 import (
 	"os"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 func usageFromState(state *os.ProcessState) executor.Usage {

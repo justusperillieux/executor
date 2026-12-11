@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
-const processReferenceMediaType = "application/vnd.justusschock.process-reference+json"
+const processReferenceMediaType = "application/vnd.justusperillieux.process-reference+json"
 
 // FR-EXEC-16
 func TestExportLiveProcessReference(t *testing.T) {

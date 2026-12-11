@@ -9,7 +9,7 @@ import (
 	"sync"
 	"syscall"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 const (

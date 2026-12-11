@@ -5,7 +5,7 @@ package local
 import (
 	"os"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 // platformUsage reports no memory or I/O counters on Windows: the process

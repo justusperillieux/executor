@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"time"
 
-	executor "github.com/justusschock/executor"
-	"github.com/justusschock/lifecycle/handoff"
+	executor "github.com/justusperillieux/executor"
+	"github.com/justusperillieux/lifecycle/handoff"
 )
 
-const localProcessReferenceMediaType = "application/vnd.justusschock.process-reference+json"
+const localProcessReferenceMediaType = "application/vnd.justusperillieux.process-reference+json"
 
 type processReference struct {
 	PID       int    `json:"pid"`

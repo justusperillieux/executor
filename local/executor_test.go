@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 const processTestTimeout = 5 * time.Second

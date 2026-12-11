@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	executor "github.com/justusschock/executor"
+	executor "github.com/justusperillieux/executor"
 )
 
 func ExampleExecutor_Run() {
