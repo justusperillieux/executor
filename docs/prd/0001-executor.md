@@ -76,7 +76,7 @@ adapters.
 
 | ID | Requirement | Priority (MUST/SHOULD/MAY) |
 |---|---|---|
-| FR-EXEC-01 | `Command` describes path, arguments, directory, environment, `ClearEnv`, optional stdin/stdout/stderr, per-stream capture limits, `ProcessGroup` and `KillGrace`. `Validate` rejects an empty path, NUL bytes in path, arguments, directory or environment, empty or `=`-containing environment keys, negative limits and a negative grace period with `ErrInvalidCommand`, and typed-nil streams with `ErrNilDependency`. Executors validate before starting anything. | MUST |
+| FR-EXEC-01 | `Command` describes path, arguments, directory, environment, `ClearEnv`, optional stdin/stdout/stderr, per-stream capture limits, `ProcessGroup`, `KillGrace` and `WaitDelay`. `Validate` rejects an empty path, NUL bytes in path, arguments, directory or environment, empty or `=`-containing environment keys, negative limits, a negative grace period and a negative wait delay with `ErrInvalidCommand`, and typed-nil streams with `ErrNilDependency`. Executors validate before starting anything. | MUST |
 | FR-EXEC-02 | `Command.Clone` copies `Args` and `Env` and keeps stream references; nil collections stay nil. Executors and `RunAll` clone before execution so later caller mutations have no effect. | MUST |
 | FR-EXEC-03 | `local.Executor` runs the program directly with `os/exec`, honours `Dir` and `Stdin`, always captures stdout and stderr, and forwards the same bytes to configured writers while the command runs. Writes from both streams to a shared destination are serialized. | MUST |
 | FR-EXEC-04 | By default the child inherits the parent environment with `Env` entries overriding it (case-insensitively on Windows, deterministic order). With `ClearEnv`, only `Env` entries are supplied, and an empty `Env` yields an empty environment apart from values the platform adds. | MUST |
@@ -93,6 +93,7 @@ adapters.
 | FR-EXEC-15 | `NewRemote` rejects a nil or typed-nil `Starter`. `Remote.Start` clones and validates the command and forwards it with the exact context exactly once, returning the starter's process and error unchanged. `Remote.Run` performs one `Start` and one `Wait` with the same context and returns their results unchanged. | MUST |
 | FR-EXEC-16 | `Process.Export` of a live local process returns a valid `handoff.Artifact` with media type `application/vnd.justusperillieux.process-reference+json`, version 1, metadata `kind=local-process-reference`, and JSON data with exactly `pid`, `path` and `started_at` (RFC 3339, UTC). It omits arguments, environment and streams, does not stop the process or transfer custody, and returns the context cause, `ErrNotStarted` or `ErrProcessExited` as applicable. | MUST |
 | FR-EXEC-17 | `Remote.Adopt` returns `ErrUnsupportedAdoption`; adopting exported references is out of scope for the core module. | MUST |
+| FR-EXEC-18 | A positive `WaitDelay` is forwarded to `os/exec` and bounds waiting for a canceled child and for inherited standard I/O pipes after the child exits or the start context ends. When only the pipe wait expires, `Wait` returns the retained `Result` (exit code and captured output) with an `*ExitError` for which `errors.Is(err, exec.ErrWaitDelay)` holds; repeated waits return the same outcome. Zero keeps the unbounded wait. It does not bound caller-supplied stream callbacks or establish that descendants stopped. | MUST |
 
 ## 5. Non-functional requirements
 
@@ -169,6 +170,7 @@ func New() *Executor // implements executor.Executor
 | Remote adapter forwarding | FR-EXEC-15 | `TestNewRemoteRejectsNilStarter`, `TestRemoteStartValidatesBeforeForwarding`, `TestRemoteStartForwardsOwnedCommandExactlyOnce`, `TestRemoteRunStartsAndWaitsExactlyOnce`, `TestRemoteRunReturnsStartErrorWithoutWaiting` |
 | Process reference export | FR-EXEC-16, NFR-EXEC-05 | `TestExportLiveProcessReference`, `TestExportRejectsCanceledContext`, `TestExportRejectsUnavailableProcess`, `TestExportRejectsExitedProcess` |
 | Adoption unsupported | FR-EXEC-17 | `TestRemoteAdoptionIsUnsupported` |
+| Bounded inherited-pipe waiting | FR-EXEC-18 | `TestWaitDelayReturnsInheritedPipeTimeoutWithRetainedResult`, `TestCommandValidateRejectsInvalidFields` |
 | Go floor and module hygiene | NFR-EXEC-04 | `TestRepositoryCompatibilityPolicy` |
 
 ## 8. Source references

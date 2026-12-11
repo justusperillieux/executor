@@ -31,3 +31,4 @@ Requirement area code: `EXEC` (`FR-EXEC-NN`, `NFR-EXEC-NN`).
 | [0011](adr/0011-public-api-boundary.md) | Public API boundary | Accepted |
 | [0012](adr/0012-supported-go-versions.md) | Supported Go versions | Accepted |
 | [0013](adr/0013-testing-strategy.md) | Testing strategy | Accepted |
+| [0014](adr/0014-bounded-inherited-pipe-waiting.md) | Bounded waiting for inherited I/O pipes | Accepted |
